@@ -18,3 +18,5 @@ The tokens are testnet tokens and have no value.
 ## Trying the workflow on a fork
 
 Fork this repository, add the `SQUASHPAY_CI_SECRET` secret and the `SQUASHPAY_TREASURY` variable from your own treasury, and push to `main`. The setup commands are in the [Squashpay README](https://github.com/satanrayshe/squashpay#use-it-in-your-repository).
+
+The Squashpay action installs Node 22 for its own steps; your project can use any version.
