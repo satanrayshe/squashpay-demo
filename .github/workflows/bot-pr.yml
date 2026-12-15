@@ -1,0 +1,35 @@
+name: Open a pull request as the Actions bot
+
+# Used to produce a pull request whose author is not the person who holds the
+# claim on the issue.
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number the pull request says it closes
+        required: true
+      label:
+        description: Short label for the branch and file
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.issue }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "bot/$LABEL"
+          echo "Change made by the Actions bot for issue $ISSUE." > "notes/$LABEL.md"
+          git add notes && git commit -m "Add note for #$ISSUE"
+          git push origin "bot/$LABEL"
+          gh pr create --title "Add note ($LABEL)" --body "Closes #$ISSUE" --base main --head "bot/$LABEL"

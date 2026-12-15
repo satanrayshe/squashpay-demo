@@ -1,0 +1,32 @@
+name: Squashpay
+
+on:
+  push:
+    branches: [main]
+  issue_comment:
+    types: [created]
+  issues:
+    types: [assigned]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  # Runs that can send a transaction go one at a time; read-only comment runs do not wait.
+  group: squashpay-${{ (github.event_name == 'issue_comment' || github.event_name == 'issues') && github.run_id || 'tx' }}
+  cancel-in-progress: false
+
+jobs:
+  squashpay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: satanrayshe/squashpay@main
+        with:
+          ci-secret: ${{ secrets.SQUASHPAY_CI_SECRET }}
+          treasury: ${{ vars.SQUASHPAY_TREASURY }}
+          trace: "true"
