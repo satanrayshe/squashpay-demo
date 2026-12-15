@@ -14,3 +14,7 @@ Where to look:
 The issues titled "Session ..." were opened by a scripted session that plays the maintainer and the contributor. The cases, the answer key that was committed before the session ran, and the results are indexed in [traces/INDEX.md](https://github.com/satanrayshe/squashpay/blob/main/traces/INDEX.md).
 
 The tokens are testnet tokens and have no value.
+
+## Trying the workflow on a fork
+
+Fork this repository, add the `SQUASHPAY_CI_SECRET` secret and the `SQUASHPAY_TREASURY` variable from your own treasury, and push to `main`. The setup commands are in the [Squashpay README](https://github.com/satanrayshe/squashpay#use-it-in-your-repository).
